@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: Queue Service API
+  version: 1.0.0
+  description: API for managing appointment queues.
+servers:
+  - url: http://localhost:8082/api/v1
+paths:
+  /queue:
+    post:
+      summary: Add appointment to queue
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueueEntry'
+      responses:
+        '201':
+          description: Added to queue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueueEntry'
+        '400':
+          description: Invalid input
+  /queue/{queueId}:
+    get:
+      summary: Get queue status
+      parameters:
+        - name: queueId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Queue status retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueueEntry'
+        '404':
+          description: Queue entry not found
+    delete:
+      summary: Remove from queue
+      parameters:
+        - name: queueId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Removed from queue
+        '404':
+          description: Queue entry not found
+components:
+  schemas:
+    QueueEntry:
+      type: object
+      properties:
+        id:
+          type: string
+        appointmentId:
+          type: string
+        position:
+          type: integer
+          minimum: 1
+        status:
+          type: string
+          enum: [waiting, in-progress, completed]
+        timestamp:
+          type: string
+          format: date-time
+      required:
+        - id
+        - appointmentId
+        - position
+        - status

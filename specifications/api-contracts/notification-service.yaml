@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: Notification Service API
+  version: 1.0.0
+  description: API for managing notifications and alerts.
+servers:
+  - url: http://localhost:8083/api/v1
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
+  /notifications:
+    post:
+      summary: Send a notification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notification'
+      responses:
+        '200':
+          description: Notification sent
+        '400':
+          description: Invalid input
+    get:
+      summary: Get notification history
+      parameters:
+        - name: userId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Notifications retrieved
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notification'
+components:
+  schemas:
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        type:
+          type: string
+          enum: [appointment_reminder, queue_update, doctor_available]
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        sent:
+          type: boolean
+      required:
+        - id
+        - userId
+        - type
+        - message

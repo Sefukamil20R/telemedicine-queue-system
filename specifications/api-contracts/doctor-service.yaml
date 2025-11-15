@@ -1,0 +1,101 @@
+openapi: 3.0.3
+info:
+  title: Doctor Service API
+  version: 1.0.0
+  description: API for managing doctor profiles and availability.
+servers:
+  - url: http://localhost:8081/api/v1
+paths:
+  /doctors:
+    post:
+      summary: Register a new doctor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Doctor'
+      responses:
+        '201':
+          description: Doctor created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Doctor'
+        '400':
+          description: Invalid input
+  /doctors/{doctorId}/availability:
+    put:
+      summary: Update doctor availability
+      parameters:
+        - name: doctorId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Availability'
+      responses:
+        '200':
+          description: Availability updated
+        '404':
+          description: Doctor not found
+    get:
+      summary: Get doctor availability
+      parameters:
+        - name: doctorId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Availability retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Availability'
+        '404':
+          description: Doctor not found
+components:
+  schemas:
+    Doctor:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        specialty:
+          type: string
+        email:
+          type: string
+          format: email
+      required:
+        - id
+        - name
+        - specialty
+    Availability:
+      type: object
+      properties:
+        doctorId:
+          type: string
+        available:
+          type: boolean
+        slots:
+          type: array
+          items:
+            type: object
+            properties:
+              dateTime:
+                type: string
+                format: date-time
+              available:
+                type: boolean
+      required:
+        - doctorId
+        - available

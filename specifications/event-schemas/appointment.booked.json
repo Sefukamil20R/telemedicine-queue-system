@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Appointment Booked Event",
+  "description": "Schema for appointment.booked event",
+  "properties": {
+    "event": {
+      "type": "string",
+      "enum": ["appointment.booked"]
+    },
+    "appointmentId": {
+      "type": "string",
+      "description": "Unique identifier for the appointment"
+    },
+    "patientId": {
+      "type": "string",
+      "description": "Unique identifier for the patient"
+    },
+    "doctorId": {
+      "type": "string",
+      "description": "Unique identifier for the doctor"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the event"
+    }
+  },
+  "required": ["event", "appointmentId", "patientId", "doctorId", "timestamp"]
+}

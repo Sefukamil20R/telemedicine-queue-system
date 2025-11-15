@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Queue Updated Event",
+  "description": "Schema for queue.updated event",
+  "properties": {
+    "event": {
+      "type": "string",
+      "enum": ["queue.updated"]
+    },
+    "queueId": {
+      "type": "string",
+      "description": "Unique identifier for the queue entry"
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Current position in the queue"
+    },
+    "appointmentId": {
+      "type": "string",
+      "description": "Associated appointment ID"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the event"
+    }
+  },
+  "required": ["event", "queueId", "position", "appointmentId", "timestamp"]
+}

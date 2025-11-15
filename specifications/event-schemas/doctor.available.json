@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Doctor Available Event",
+  "description": "Schema for doctor.available event",
+  "properties": {
+    "event": {
+      "type": "string",
+      "enum": ["doctor.available"]
+    },
+    "doctorId": {
+      "type": "string",
+      "description": "Unique identifier for the doctor"
+    },
+    "available": {
+      "type": "boolean",
+      "description": "Availability status"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the event"
+    }
+  },
+  "required": ["event", "doctorId", "available", "timestamp"]
+}
